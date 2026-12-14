@@ -29,6 +29,7 @@ export const TOYS: Record<ToyId, { mesh: string; label: string }> = {
   chair: { mesh: 'Hot_Chair', label: 'Spin the chair' },
   fridge: { mesh: 'Hot_Fridge', label: 'Snack fridge' },
   pc: { mesh: 'Hot_PC', label: 'Overclock' },
+  beanbag: { mesh: 'Hot_Beanbag', label: 'Beanbag' },
 };
 
 /** Overview shot. Narrow screens step back so the whole room fits. */
@@ -49,5 +50,5 @@ export function labelFor(hot: string): string {
   const s = meshToSection[hot];
   if (s) return `${SECTIONS[s].verb} · ${SECTIONS[s].label}`;
   const toy = meshToToy[hot];
-  return toy ? { duck: 'Rubber duck (senior engineer)', chair: 'Spin the chair', fridge: 'Snack fridge', pc: 'Overclock the PC' }[toy] : '';
+  return toy ? { duck: 'Rubber duck (senior engineer)', chair: 'Spin the chair', fridge: 'Snack fridge', pc: 'Overclock the PC', beanbag: 'Flop into the beanbag' }[toy] : '';
 }

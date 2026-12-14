@@ -5,7 +5,7 @@
 import { useSyncExternalStore } from 'react';
 
 export type SectionId = 'projects' | 'quests' | 'loadout' | 'about' | 'arcade' | 'contact';
-export type ToyId = 'duck' | 'chair' | 'fridge' | 'pc';
+export type ToyId = 'duck' | 'chair' | 'fridge' | 'pc' | 'beanbag';
 
 export interface AppState {
   /** boot → room. 'flat' is the no-3D version. */
@@ -49,7 +49,7 @@ let state: AppState = {
   hovered: null,
   sound: readPref('sound', true),
   reducedMotion: readPref<boolean | null>('reducedMotion', null) ?? motionQuery?.matches ?? false,
-  pokes: { duck: 0, chair: 0, fridge: 0, pc: 0 },
+  pokes: { duck: 0, chair: 0, fridge: 0, pc: 0, beanbag: 0 },
   duckLine: null,
   toast: null,
 };

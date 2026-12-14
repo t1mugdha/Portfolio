@@ -18,7 +18,7 @@ type Handlers = {
 
 const SECTION_COL = new THREE.Color(0.55, 0.45, 2.2);
 const TOY_COL = new THREE.Color(0.55, 1.35, 0.72);
-const TOY_MARKERS = ['duck', 'fridge', 'pc'] as const;
+const TOY_MARKERS = ['duck', 'fridge', 'pc', 'beanbag'] as const;
 
 /** Where the diamond floats, relative to the object's bounding box. */
 function anchorFor(hot: string, box: THREE.Box3): THREE.Vector3 {

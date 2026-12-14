@@ -46,6 +46,10 @@ function poke(toy: ToyId) {
     sfx.hiss();
     toast('+1 Energy. Stay hydrated, player.');
   }
+  if (toy === 'beanbag') {
+    sfx.flop();
+    toast('Fwump. Comfort level: maximum.');
+  }
   if (toy === 'pc') {
     sfx.rev();
     toast('Overclocked! (Not really. Please don’t.)');
@@ -122,6 +126,7 @@ export function Room() {
   const duckHop = useRef(0);
   const fridgeShake = useRef(0);
   const pcBoost = useRef(0);
+  const beanT = useRef(Infinity);
   const pokes = useApp((s) => s.pokes);
   const prev = useRef(pokes);
   useEffect(() => {
@@ -129,6 +134,7 @@ export function Room() {
     if (pokes.duck !== prev.current.duck) duckHop.current = 1;
     if (pokes.fridge !== prev.current.fridge) fridgeShake.current = 1;
     if (pokes.pc !== prev.current.pc) pcBoost.current = 1;
+    if (pokes.beanbag !== prev.current.beanbag) beanT.current = 0;
     prev.current = pokes;
   }, [pokes, reduced]);
 
@@ -206,9 +212,23 @@ export function Room() {
       fridge.position.x = base.Hot_Fridge.pos.x + (reduced ? 0 : Math.sin(t * 60) * 0.012 * s);
       fridgeShake.current = Math.max(0, s - dt * 2);
     }
+    // Beanbag: squashes down and wobbles back up, like someone just flopped into it
+    const bean = refs.current.Hot_Beanbag;
+    if (bean) {
+      const hov = hovered === 'Hot_Beanbag' && !reduced ? 1.025 : 1;
+      let sx = hov, sy = hov;
+      if (!reduced && beanT.current < 2) {
+        const p = beanT.current;
+        const k = Math.min(1, p * 14) * Math.exp(-p * 3.2) * Math.cos(p * 13);
+        sy = hov * (1 - 0.2 * k);
+        sx = hov * (1 + 0.09 * k);
+        beanT.current += dt;
+      }
+      bean.scale.set(sx, sy, sx);
+    }
     // Hovered objects breathe a little
     for (const m of baked) {
-      if (!m.name.startsWith('Hot_') || m.name === 'Hot_Duck' || m.name === 'Hot_Fridge') continue;
+      if (!m.name.startsWith('Hot_') || m.name === 'Hot_Duck' || m.name === 'Hot_Fridge' || m.name === 'Hot_Beanbag') continue;
       const o = refs.current[m.name];
       if (!o) continue;
       const target = hovered === m.name && !reduced ? 1.025 : 1;

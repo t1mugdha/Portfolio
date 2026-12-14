@@ -103,6 +103,23 @@ export const sfx = {
     tone(220, 'sine', 0.3, 0.05, 160, 0.05);
   },
   rev: () => tone(80, 'sawtooth', 1.1, 0.06, 420),
+  /** Soft beanbag flop: a low thump plus a muffled "pfff" of air. */
+  flop: () => {
+    tone(110, 'sine', 0.22, 0.12, 45);
+    const c = ensure();
+    if (!c || !master) return;
+    const t = c.currentTime;
+    const src = c.createBufferSource();
+    src.buffer = noiseBuffer(c, 0.7);
+    const f = c.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.setValueAtTime(1400, t);
+    f.frequency.exponentialRampToValueAtTime(220, t + 0.6);
+    const g = c.createGain();
+    env(g, t, 0.02, 0.22, 0.6);
+    src.connect(f).connect(g).connect(master);
+    src.start(t);
+  },
   flap: () => tone(420, 'triangle', 0.07, 0.06, 620),
   hit: () => tone(200, 'square', 0.3, 0.08, 60),
 };
